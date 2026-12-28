@@ -256,6 +256,30 @@ body.single .tt h1{font-size:1.4em}
 .tools span{padding:.08em 0}.helix{margin:.5em 0 0}.tools~.helix{width:82%;margin-left:auto;margin-right:auto}
 #tabs button{padding-left:2.5em}body.single #tabs button{padding-left:3px}
 body.single .fol{right:auto;left:4.4em}body.single .catch{max-width:52%}
+</style><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Pixel-art binding and printed ornaments */
+:root{--pixel:"Pixelify Sans",monospace}
+body{background:radial-gradient(ellipse at center,#37332c,#171715 70%)}
+.cover{border-radius:0;clip-path:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px),0 8px,8px 8px);background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(0,0,0,.06) 5px 6px),#642a24}
+.cover::before{border:2px solid #b79652;border-radius:0;outline:2px solid #4b221b;outline-offset:3px}
+.pg{background:var(--grain),#f3e8cd}
+.fr{border:2px solid #8b7553;outline:1px solid #bba983;outline-offset:3px}
+.chno,.kick,.run,.toc h2,.place{font-family:var(--pixel);font-variant:normal;letter-spacing:.08em}
+.chh,.tt h1{font-family:"Cinzel",Georgia,serif}
+.chno{font-weight:600;font-size:1em}
+.brass{border-radius:0}
+</style>
+<style>
+/* Pixel-art book details */
+.cover{background-color:#632820;box-shadow:0 8px 0 #32140f,0 12px 0 #21100d,0 30px 45px #100b09}
+.cover::before{inset:6px;border:3px solid #ba9452;box-shadow:inset 0 0 0 3px #4c2018}
+.pg{background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(117,86,41,.025) 5px 6px),#f3e8cd}
+.fr{border:3px solid #9a8056;outline:1px solid #b7a078;outline-offset:3px}
+.chno,.kick,.run,.place{font-family:var(--pixel);text-transform:uppercase;letter-spacing:.06em}
+.chh,.tt h1{font-family:"Cinzel",Georgia,serif;text-shadow:2px 2px #c4ae85}
+.btn,.corner,.brass{border-radius:0}
+.chh::after{content:"";display:block;width:42px;height:5px;margin:.35em auto;background:repeating-linear-gradient(90deg,#8c653c 0 5px,transparent 5px 7px)}
 </style></head>
 <body class="spread">
 <main id="stage"><div id="book"><div class="cover"></div><i class="brass a"></i><i class="brass b"></i><i class="brass c"></i><i class="brass d"></i><div class="ribbon"></div><div id="pages"></div>
@@ -264,6 +288,7 @@ body.single .fol{right:auto;left:4.4em}body.single .catch{max-width:52%}
 <div id="hint">Choose a tag, follow the ☞, drag a page corner, or press ← →</div>
 
 <script>
+const CERTIFICATE_URL = "https://drive.google.com/file/d/1RY1DN2nsDwoyF_AW2RTD0TPsffxy4bqr/view?usp=drive_link"; // ProjectHOPE certificate URL
 const IMG={redmane:'redmane.png',protinus:'protinus.png',plasycle:'plasycle.png',crim:'CRIM.png',prosthetic:'prosthetic.jpg',remit:'remit.png'};
 const $=s=>document.querySelector(s);
 const ROM=['I','II','III','IV','V','VI','VII'];
@@ -308,11 +333,13 @@ const L=(u,t)=>`<a class="lk" href="${u}" target="_blank" rel="noopener">${t.rep
 const T=a=>`<p class="mm"><i>Materials &amp; methods.</i> ${a.join(', ')}.</p>`;
 const F=a=>`<div class="proc" data-s="${encodeURIComponent(JSON.stringify(a))}"></div>`;
 const P={
+mettalimb:{i:'📊',n:'MettaLimb',c:'Data visualization',h:`<h1>MettaLimb</h1><div class="sub">From Waste to Wholeness</div><p>Built a dashboard visualizing plastic waste generation, amputee rates and the Circular Prosthetic Potential Index across ASEAN regions. National finalist in ASEAN Data Science Explorers 2025.</p>${F(['Regional data','CPPI model','Dashboard'])}${T(['Data visualization'])}`},
+
 redmane:{i:'🧬',n:'REDMANE Workflow',c:'Bioinformatics',h:`<h1>REDMANE Workflow</h1><div class="sub">Synthetic multi-omics data pipeline · WEHI RCP Melbourne</div><p>Implemented short-read variant-calling steps (FASTQ → BAM → VCF) with Linux bioinformatics tools, and used Genome in a Bottle (GIAB) data to build realistic datasets and validate formats, metadata and outputs. Co-author of the 2026 Fast Track Report.</p>${F(['FASTQ (raw)','Alignment (BWA)','BAM','Variant calling (BCFtools)','VCF'])}${T(['Python','Nextflow','SAMtools','BCFtools','GIAB','Bash'])}${L('https://github.com/Thesuperiorscientist/WEHI_DataCommon','GitHub ↗')}${L('https://zenodo.org/records/19081661','Publication ↗','g')}`},
 protinus:{i:'🔬',n:'Protinus',c:'Computational biology',h:`<h1>Protinus</h1><div class="sub">Interactive 3D protein structure visualization</div><p>Web tool to upload, explore and analyze PDB files. Rotate, zoom and switch molecular representations in the browser; a Flask backend handles parsing.</p>${F(['Frontend (NGL.js)','Flask REST API','Python + Biopython','Docker'])}${T(['Python','Flask','NGL.js','Biopython'])}${L('https://protinus.netlify.app','Live demo ↗')}`},
 plasycle:{i:'♻️',n:'Plasycle',c:'AI / Sustainability',h:`<h1>Plasycle</h1><div class="sub">Plastic waste into STEM education</div><p>Circular-economy concept: AI-assisted plastic identification, filament extrusion, and 3D-printed microscopes and lab aids for rural schools. I designed and built the web platform, scanner demo and impact storytelling.</p>${F(['Collect plastic','AI identification','Filament','3D-print STEM aids','Rural schools'])}${T(['TensorFlow.js','AI','3D Printing'])}${L('https://plasycle.netlify.app','Live demo ↗')}`},
 crim:{i:'📊',n:'AIU / CRIM',c:'Full-stack',h:`<h1>AIU | CRIM</h1><div class="sub">Research publication system</div><p>Submission and approval workflow, Chart.js analytics dashboard, user portfolios and search/filtering.</p>${F(['Bootstrap + Chart.js','PHP','MySQL','Apache'])}${T(['PHP','MySQL','Chart.js'])}`},
-prosthetic:{i:'🦾',n:'EMG Prosthetic Hand',c:'Robotics',h:`<h1>EMG Prosthetic Hand</h1><div class="sub">Assistive tech · sustainable 3D printing</div><p>Affordable prosthetic concept using recycled-plastic 3D printing. EMG sensors read muscle signals that an Arduino turns into hand movement.</p>${F(['EMG sensors','Signal filtering','Arduino','Servo motors'])}${T(['Arduino','EMG','Robotics'])}`},
+prosthetic:{i:'🦾',n:'EcoTech Prosthetic Hand',c:'Robotics',h:`<h1>EcoTech Prosthetic Hand</h1><div class="sub">Assistive tech · sustainable 3D printing</div><p>Affordable prosthetic concept using recycled-plastic 3D printing. EMG sensors read muscle signals that an Arduino turns into hand movement.</p>${F(['EMG sensors','Signal filtering','Arduino','Servo motors'])}${T(['Arduino','EMG','Robotics'])}`},
 remit:{i:'💸',n:'REMIT Timing Agent',c:'FinTech / AI agent',h:`<h1>REMIT Timing Agent</h1><div class="sub">AI planner for student remittances</div><p>An agent that helps an international student decide how and when to send money home under a deadline, with quantified risk, and a hard guarantee that the AI can never move money: it only proposes, a human approves.</p><ul><li>Transfer planner: send now / wait / split</li><li>Deterministic engine; LLM never produces numbers</li><li>Sandbox wallet, approval inbox, hash-chained audit log</li><li>31 tests, no runtime npm dependencies</li></ul>${F(['Student UI','Tool-calling LLM','Permission tiers','Deterministic engine','Sandbox wallet','Human approval'])}${T(['Node.js','LLM tool-calling','Groq','Playwright'])}${L('https://github.com/Thesuperiorscientist/REMIT','GitHub ↗')}`}};
 
 /* ---------- pages (two per chapter spread, so a chapter never shares a view) ---------- */
@@ -320,21 +347,21 @@ const pages=[];
 const add=(h,o)=>pages.push(Object.assign({h},o));
 const AKM='Aung Kaung Myat';
 const KEYS=Object.keys(P),NP=KEYS.length;
-const CH=[['about','About','the author &amp; toolkit'],['projects','Projects','six figures'],['experience','Experience','internship &amp; roles'],['education','Education','degrees &amp; research'],['contact','Contact','résumé &amp; correspondence']];
+const CH=[['about','About','the author &amp; toolkit'],['projects','Projects','browse the index'],['experience','Experience','internship &amp; roles'],['education','Education','degrees &amp; research'],['contact','Contact','résumé &amp; correspondence']];
 const PAGE={cover:0,about:2,projects:4,experience:6+NP*2};
-PAGE.education=PAGE.experience+2;PAGE.contact=PAGE.education+2;
+PAGE.education=PAGE.experience+2;PAGE.contact=PAGE.education+3;
 const fig=n=>6+n*2;
 
 add(`<div class="aed">${aedicula()}<div class="face"><canvas id="face" aria-label="3D portrait of the author. Drag to turn."></canvas></div></div>
 <p class="cap" style="margin-top:.7em!important"><b>Frontispiece.</b> The author, engraved from a 3D scan. <i>Drag to turn the figure.</i></p>`,{fr:1,c:1,ch:'cover',t:'Frontispiece'});
 add(`<div class="tt">${headpiece}<div class="kick">Studies in Software, Data &amp; Biology</div><h1>${AKM}</h1><hr class="dbl">
-<p class="imprint">With illustrations of six projects, and an account of the author’s training, research and correspondence.</p>
-<div class="place">Printed in Malaysia · Anno MMXXVI</div></div>
+<p class="imprint">With illustrations of projects, and an account of the author’s training, research and correspondence.</p>
+<div class="place">Based in Malaysia · Anno MMXXVI</div></div>
 <div class="toc"><h2>Contents</h2>${CH.map((t,i)=>`<button data-go="${PAGE[t[0]]}"><span class="n">${ROM[i]}.</span><span class="t">${t[1]}</span><span class="l"></span><span class="d">${t[2]}</span></button>`).join('')}</div>`,{fr:1,c:1,ch:'cover',t:'Title & contents'});
 /* 2 about */
-add(`${headpiece}<span class="chno">Chapter I</span><h2 class="chh">About</h2><div class="chs">Computer Science (Data Science) · Malaysia · originally Myanmar</div>
+add(`${headpiece}<span class="chno">Chapter I</span><h2 class="chh">About</h2><div class="chs">Computer Science &amp; Computational Biology · Malaysia</div>
 <p class="lead">I build at the intersection of <b>software engineering, data science and computational biology</b>: scalable data pipelines, bioinformatics tools and full-stack apps. Currently focused on MLOps, genomic data processing and cloud-native applications for healthcare and research.</p>
-<div class="stats"><div><b>6</b><span>projects</span></div><div><b>2+</b><span>years of experience</span></div><div><b>Open</b><span>to research &amp; collaboration</span></div></div>
+<div class="stats"><div><b>CS</b><span>computer science</span></div><div><b>2+</b><span>years of experience</span></div><div><b>Open</b><span>to research &amp; collaboration</span></div></div>
 <div class="tcap"><b>Table I.</b> The author in figures.</div>`,{ch:'about',t:'About'});
 /* 3 toolkit */
 const skills=['Python','JavaScript','PHP','C','Bash','Pandas','NumPy','Scikit-learn','MySQL','Biopython','Nextflow','Docker','Linux','Git','Flask','SAMtools','BCFtools','Chart.js','Arduino','Three.js'];
@@ -343,7 +370,7 @@ add(`${headpiece}<span class="chno">Chapter I</span><h2 class="chh">Toolkit</h2>
 ${helix(300,60,5,20)}<div class="tcap"><b>Fig. A.</b> Double helix, after convention.</div>`,{ch:'about',t:'Toolkit'});
 
 const plain=h=>h.replace(/<[^>]+>/g,'');
-add(`${headpiece}<span class="chno">Chapter II</span><h2 class="chh">Projects</h2><div class="chs">Six works in bioinformatics, software, AI and robotics</div>
+add(`${headpiece}<span class="chno">Chapter II</span><h2 class="chh">Projects</h2><div class="chs">Computing, computational biology, AI and robotics</div>
 <p class="lead">Each project is set out across a pair of pages: its figure and process first, then an account of the work, the materials used and where to see it.</p>${helix(300,60,5,20)}
 <div class="btns"><button class="btn" data-go="${fig(0)}">Begin with Fig. 1 →</button></div>`,{ch:'projects',t:'Projects'});
 add(`${headpiece}<span class="chno">Index of figures</span><div class="gap"></div><ol class="idx">${KEYS.map((k,n)=>`<li><button data-go="${fig(n)}"><span class="n">${ROM[n]}</span><span><span class="t">${P[k].n}</span><span class="d">${P[k].c}</span></span><span class="a">→</span></button></li>`).join('')}</ol>`,{ch:'projects',t:'Index of projects'});
@@ -351,7 +378,7 @@ add(`${headpiece}<span class="chno">Index of figures</span><div class="gap"></di
 const pnav=n=>{
   const prev=n?['Previous',P[KEYS[n-1]].n,fig(n-1)]:['Back','Index',PAGE.projects];
   const next=n<NP-1?['Next project',P[KEYS[n+1]].n,fig(n+1)]:['Next chapter','Experience',PAGE.experience];
-  return `<nav class="pnav" aria-label="Projects"><button data-go="${prev[2]}"><small>← ${prev[0]}</small><span>${prev[1]}</span></button>
+  return `<nav class="pnav" aria-label="Projects"><button data-go="${PAGE.projects+1}"><small>Browse</small><span>Project index</span></button><button data-go="${prev[2]}"><small>← ${prev[0]}</small><span>${prev[1]}</span></button>
   <div class="dots">${KEYS.map((k,i)=>`<button data-go="${fig(i)}" class="${i===n?'on':''}" aria-label="${P[k].n}">${i+1}</button>`).join('')}</div>
   <button data-go="${next[2]}"><small>${next[0]} →</small><span>${next[1]}</span></button></nav>`};
 KEYS.forEach((k,n)=>{
@@ -359,16 +386,21 @@ KEYS.forEach((k,n)=>{
   const proc=d.querySelector('.proc'),mm=d.querySelector('.mm'),lks=[...d.querySelectorAll('a.lk')];
   const steps=proc?JSON.parse(decodeURIComponent(proc.dataset.s)):[];
   [proc,mm,...lks].forEach(x=>x&&x.remove());
-  add(`<div class="pw"><img src="${IMG[k]}" alt="${p.n}" onerror="this.outerHTML='<div class=&quot;ph&quot;>${ROM[n]}</div>'"></div>
+  add(`<div class="pw"><img src="${IMG[k] || ''}" alt="${p.n}" onerror="this.outerHTML='<div class=&quot;ph&quot;>${ROM[n]}</div>'"></div>
 <p class="figcap"><b>Fig. ${n+1}.</b> ${p.n}. <i>${p.c}.</i></p>
 <div class="chn">Fig. ${n+1}a — Process</div><div class="chain">${steps.map(s=>`<span>${s}</span>`).join('<em>→</em>')}</div>`,{ch:'projects',t:p.n,pj:n});
-  add(`<div class="fno">Project ${n+1} of ${NP}</div>${d.innerHTML}${mm?mm.outerHTML:''}${lks.length?`<p class="see"><i>See</i>${lks.map(a=>a.outerHTML).join('')}</p>`:''}`,{ch:'projects',t:p.n+' — account',pj:n,nav:pnav(n)});
+  add(`<div class="fno">Project account</div>${d.innerHTML}${mm?mm.outerHTML:''}${lks.length?`<p class="see"><i>See</i>${lks.map(a=>a.outerHTML).join('')}</p>`:''}`,{ch:'projects',t:p.n+' — account',pj:n,nav:pnav(n)});
 });
 
-add(`${headpiece}<span class="chno">Chapter III</span><h2 class="chh">Experience</h2><div class="chs">Research engineering and leadership</div><div class="e"><div class="hd"><h3>Big Data Engineer Intern</h3><span class="when">2025</span></div><div class="org">WEHI — RCP Melbourne</div><ul><li>Built a synthetic multi-omics workflow (FASTQ → BAM → VCF).</li><li>Used GIAB data for realistic datasets.</li><li>Co-authored the Fast Track Report (Zenodo, 2026).</li></ul></div><div class="e"><div class="hd"><h3>Vice President</h3><span class="when">2024–2025</span></div><div class="org">STEAM Club, Albukhary International University</div><ul><li>Led event coordination across multiple club events.</li></ul></div>`,{ch:'experience',t:'Experience'});
-add(`${headpiece}<span class="chno">Chapter III</span><h2 class="chh">Practice</h2><div class="chs">Design work and community</div><div class="e"><div class="hd"><h3>CAD Drafter</h3><span class="when">2021–2024</span></div><div class="org">Cad Crowd</div><ul><li>Designed 3D CAD models from client requirements.</li></ul></div><div class="e"><div class="hd"><h3>Teaching &amp; Social Impact</h3></div><div class="org">Refugee education, Malaysia</div><ul><li>Taught refugee children; explored technology for accessibility, sustainability and education.</li></ul></div>`,{ch:'experience',t:'Design & community'});
-add(`${headpiece}<span class="chno">Chapter IV</span><h2 class="chh">Education</h2><div class="chs">Albukhary International University</div><div class="e"><div class="hd"><h3>B.Sc. Computer Science (Hons)</h3><span class="when">2025 – present</span></div><div class="org">Albukhary International University</div><ul><li>Software engineering, machine learning, data science.</li><li>Specializing in Data Science.</li></ul></div><div class="e"><div class="hd"><h3>Foundation in Computing</h3><span class="when">2024–2025</span></div><div class="org">Albukhary International University</div><ul><li>DBMS, C, JavaScript, PHP, server-side development.</li></ul></div>`,{ch:'education',t:'Education'});
+ add(`${headpiece}<span class="chno">Chapter III</span><h2 class="chh">Experience</h2><div class="chs">Research engineering and leadership</div><div class="e"><div class="hd"><h3>Research Associate Intern</h3><span class="when">Dec 2026–Present</span></div><div class="org">ResearchDen · Volunteer research community</div><ul><li>Review literature on machine learning methods for computational research.</li><li>Develop reproducible Python workflows for data preprocessing, model experimentation and evaluation.</li><li>Collaborate on research manuscripts and document experimental findings.</li></ul></div><div class="e"><div class="hd"><h3>Big Data Engineer · Open Source Contributor</h3><span class="when">2025–2026</span></div><div class="org">WEHI — RCP Melbourne</div><ul><li>Built a synthetic multi-omics workflow (FASTQ → BAM → VCF).</li><li>Used GIAB data for realistic datasets.</li><li>Co-authored the Fast Track Report (Zenodo, 2026).</li></ul></div><div class="e"><div class="hd"><h3>Vice President</h3><span class="when">2024–2025</span></div><div class="org">STEAM Club, Albukhari International University</div><ul><li>Led event coordination across multiple club events.</li></ul></div>`,{ch:'experience',t:'Experience'});
+ add(`${headpiece}<span class="chno">Chapter III</span><h2 class="chh">Volunteering</h2><div class="chs">Community education</div><div class="e"><div class="hd"><h3>ProjectHOPE</h3><span class="when">2025</span></div><div class="org">Refugee education</div><ul><li>Delivered mathematics and English lessons to Rohingya refugee children, supporting foundational numeracy and language development.</li></ul>${CERTIFICATE_URL ? `<p><a href="${CERTIFICATE_URL}" target="_blank" rel="noopener">View certificate</a></p>` : ''}</div>`,{ch:'experience',t:'Volunteering'});
+add(`${headpiece}<span class="chno">Chapter IV</span><h2 class="chh">Education</h2><div class="chs">Albukhary International University</div><div class="e"><div class="hd"><h3>B.Sc. Computer Science (Hons)</h3><span class="when">2025 – present</span></div><div class="org">Albukhary International University</div><ul><li>Software engineering, machine learning, data science.</li><li>Core modules include software engineering, machine learning, data science and cloud computing.</li></ul></div><div class="e"><div class="hd"><h3>Foundation in Computing</h3><span class="when">2024–2025</span></div><div class="org">Albukhary International University</div><ul><li>Foundational programming (C/C++), web programming and database management.</li></ul></div>`,{ch:'education',t:'Education'});
 add(`${headpiece}<span class="chno">Chapter IV</span><h2 class="chh">Research</h2><div class="chs">A publication</div><p class="ref" style="margin-top:1em"><i>Fast Track Report: WEHI RCP Internship Intake 15 — REDMANE Workflow Team.</i> Zenodo, March 2026, v1. <a href="https://zenodo.org/records/19081661" target="_blank" rel="noopener">Read the publication</a></p>${helix(300,60,5,20)}`,{ch:'education',t:'Research'});
+add(`${headpiece}<span class="chno">Chapter IV</span><h2 class="chh">Honours</h2><div class="chs">Fellowship &amp; competitions</div>
+<div class="e"><div class="hd"><h3>InteRussia STEM Fellowship</h3><span class="when">2026</span></div><div class="org">Gorchakov Foundation</div><p>Selected for the STEM fellowship.</p></div>
+<div class="e"><div class="hd"><h3>ASEAN Data Science Explorers</h3><span class="when">2026</span></div><div class="org">National finalist · MettaLimb</div></div>
+<div class="e"><div class="hd"><h3>INNOVATEX-FC</h3><span class="when">2025</span></div><div class="org">Winner · AIU</div></div>
+<div class="e"><div class="hd"><h3>Hult Prize</h3><span class="when">2025</span></div><div class="org">On-campus winner · EcoTech</div></div>`,{ch:'education',t:'Honours'});
 add(`${headpiece}<span class="chno">Chapter V</span><h2 class="chh">Résumé</h2><div class="chs">The complete record, set out on a single sheet.</div>
 <div class="btns"><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Open the résumé</a><a class="btn" href="resume.pdf" download>Download</a></div>${seal()}`,{ch:'contact',t:'Résumé',v:1});
 add(`${headpiece}<span class="chno">Chapter V</span><h2 class="chh">Contact</h2><p class="pull">Let’s make it real.</p>
@@ -376,7 +408,9 @@ add(`${headpiece}<span class="chno">Chapter V</span><h2 class="chh">Contact</h2>
 <div class="corr"><div><i>Email</i><a href="mailto:kaungmyataung1162004@gmail.com">kaungmyataung1162004@gmail.com</a></div><div><i>GitHub</i><a href="https://github.com/Thesuperiorscientist" target="_blank" rel="noopener">Thesuperiorscientist</a></div><div><i>LinkedIn</i><a href="https://www.linkedin.com/in/kaungmyathatesjavascript/" target="_blank" rel="noopener">kaungmyathatesjavascript</a></div></div>
 <div class="colo"><span>❦</span><b style="font-family:var(--cap);font-style:normal;letter-spacing:.3em;display:block">FINIS</b>${AKM} · Malaysia · MMXXVI</div>`,{ch:'contact',t:'Contact',v:1});
 
+
 /* ---------- engine: a folded-paper page turn ---------- */
+if(pages.length%2) add(`<div class="colo"><span>❦</span></div>`,{ch:'contact',t:'End',c:1});
 const N=pages.length,$$=s=>[...document.querySelectorAll(s)];
 const mq=matchMedia('(min-width:861px) and (min-aspect-ratio:11/10)');
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
