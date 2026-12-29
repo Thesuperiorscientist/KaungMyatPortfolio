@@ -280,8 +280,138 @@ body{background:radial-gradient(ellipse at center,#37332c,#171715 70%)}
 .chh,.tt h1{font-family:"Cinzel",Georgia,serif;text-shadow:2px 2px #c4ae85}
 .btn,.corner,.brass{border-radius:0}
 .chh::after{content:"";display:block;width:42px;height:5px;margin:.35em auto;background:repeating-linear-gradient(90deg,#8c653c 0 5px,transparent 5px 7px)}
+</style><style>
+#binding[hidden],#close-binding[hidden]{display:none!important}
+#binding{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#443329,#17100c 75%);padding:24px}
+#binding .leather{position:relative;width:min(440px,86vw,calc((100dvh - 64px)*.69));aspect-ratio:.69;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1em;padding:12px;color:#e0bf7d;border:3px solid #402014;border-radius:4px 9px 9px 4px;cursor:pointer;text-align:center;background:var(--grain),repeating-linear-gradient(0deg,transparent 0 3px,#0000000c 3px 4px),radial-gradient(ellipse at 35% 30%,#844532,#54251b 65%,#32170f);box-shadow:inset 12px 0 9px #32170e,inset 16px 0 2px #a86a3b,5px 4px 0 #b6a27b,7px 8px 0 #49241a,0 28px 55px #100b08}
+.leather:before,.leather:after{content:"";position:absolute;pointer-events:none;border:2px solid #b1844c;inset:8%;box-shadow:0 0 0 3px #472216,inset 0 0 0 3px #472216}
+.leather:after{inset:11%;border:1px solid #b1844c;box-shadow:none}
+.leather .sealmark{font:clamp(25px,6vw,55px)/1 var(--cap);border:3px double #bd9555;padding:.28em .35em;transform:rotate(-3deg);text-shadow:2px 2px #32160d}
+.leather .cover-title{font:600 clamp(22px,4.5vw,38px)/1.2 var(--cap);text-shadow:2px 2px #30150d}
+.leather .cover-sub,.leather .open-label{font:500 clamp(9px,1.7vw,13px)/1.6 var(--pixel,monospace);letter-spacing:.08em}
+.leather .open-label{border:1px solid #bb9353;padding:.6em 1em;background:#3c1c14;margin-top:1em}
+#binding .leather:focus-visible,#close-binding:focus-visible{outline:3px solid #e9c982;outline-offset:5px}
+#close-binding{position:fixed;right:12px;bottom:8px;z-index:8;background:#39251b;color:#e6c689;border:1px solid #a17c49;padding:4px 9px;cursor:pointer;font:12px var(--cap)}
+.certlink{font-style:italic;font-size:.9em}
+</style><style>
+#binding{perspective:1800px;transition:background .75s ease;overflow:hidden}
+#binding .leather{transform-origin:0% 50%;backface-visibility:hidden;will-change:transform}
+#binding.opening{background:transparent;pointer-events:none}
+#binding.opening .leather{animation:cover-open .85s cubic-bezier(.35,.02,.2,1) forwards}
+#binding.closing{animation:cover-backdrop .85s ease both}
+#binding.closing .leather{animation:cover-close .85s cubic-bezier(.35,.02,.2,1) both}
+@keyframes cover-open{0%{transform:rotateY(0)}100%{transform:translateX(-20%) rotateY(-105deg);opacity:0}}
+@keyframes cover-close{0%{transform:translateX(-20%) rotateY(-105deg);opacity:0}15%{opacity:1}100%{transform:rotateY(0);opacity:1}}
+@keyframes cover-backdrop{from{background:transparent}to{background:radial-gradient(ellipse at 50% 40%,#443329,#17100c 75%)}}
+#close-binding{position:absolute;right:9%;top:calc(100% + 9px);bottom:auto;z-index:3;background:var(--grain),linear-gradient(#795332,#51321f);color:#f6e7bd;border:1px solid #a17c49;border-top:0;padding:13px 15px 7px;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);font:500 11px var(--cap);letter-spacing:.08em;text-transform:uppercase;box-shadow:inset 2px 0 #ae8951,inset -2px 0 #ae8951;transition:transform .2s}
+#close-binding:hover{transform:translateY(4px)}
+body.single #close-binding{right:6%;top:calc(100% + 5px);padding:7px 12px}
+@media(prefers-reduced-motion:reduce){#binding.opening .leather,#binding.closing,#binding.closing .leather{animation-duration:.01ms}}
+</style><style>
+#binding .leather{width:var(--pw);height:var(--ph);aspect-ratio:auto;max-width:none;max-height:none;gap:clamp(8px,2vh,22px);padding:clamp(14px,4vw,36px);background:var(--grain),repeating-linear-gradient(0deg,transparent 0 4px,#0000000b 4px 5px),radial-gradient(ellipse at 32% 25%,#75402e,#4e251b 65%,#30170f);box-shadow:inset 10px 0 8px #32170e,inset 15px 0 2px #a46e41,5px 4px 0 #b6a27b,7px 8px 0 #49241a,0 28px 55px #100b08}
+.leather .sealmark{font:clamp(26px,5vh,54px)/1 Georgia,serif;border:0;padding:0;transform:none;color:#c8a365;text-shadow:1px 2px #32160d}
+.leather .cover-title{font:600 clamp(20px,calc(var(--pw)*.075),46px)/1.22 var(--disp);letter-spacing:.025em;text-transform:none;color:#ead4a3}
+.leather .cover-sub{font:500 clamp(10px,calc(var(--pw)*.032),19px)/1.4 var(--cap);letter-spacing:.15em;text-transform:uppercase}
+.leather .cover-field{font:italic clamp(12px,calc(var(--pw)*.038),19px)/1.35 var(--serif);color:#d3b783;max-width:90%}
+.cover-rule{width:48%;height:4px;border-top:1px solid #bd985a;border-bottom:1px solid #8a6335}
+.leather .open-label{font:500 clamp(9px,calc(var(--pw)*.028),14px)/1.5 var(--cap);letter-spacing:.1em}
+</style><style>
+/* Leather, gilding and paper edges for the original bound volume. */
+body{background:radial-gradient(ellipse at 49% 28%,#62432f 0%,#38271d 32%,#1c130e 67%,#100b08 100%)}
+body:before{opacity:.7;background:repeating-linear-gradient(91deg,#ffffff05 0 1px,transparent 1px 5px,#0000000d 5px 7px,transparent 7px 29px),repeating-linear-gradient(0deg,transparent 0 156px,#10080365 157px 159px,#bb8b5c12 160px 161px)}
+#book{isolation:isolate}
+#book:before{content:"";position:absolute;z-index:-1;inset:4% -3% -5%;background:#090502;filter:blur(22px);opacity:.8;transform:translate(8px,16px)}
+#book:after{content:"";position:absolute;z-index:1;left:1%;right:1%;top:calc(100% - 2px);height:12px;pointer-events:none;background:repeating-linear-gradient(0deg,#9b7847 0 1px,#d3ba83 1px 2px,#e1cc9f 2px 4px);border-radius:0 0 4px 4px;box-shadow:0 2px 0 #60401f,0 4px 0 #35180f}
+.cover{background:var(--grain),radial-gradient(ellipse at 24% 12%,#954c35,#59291e 50%,#32150e 100%);box-shadow:0 5px 0 #512a1c,0 9px 0 #30160e,0 12px 0 #1b0d08,0 25px 35px #100904a0}
+.cover:before{border-color:#b58a49;outline-color:#e1bb6e;box-shadow:inset 0 0 0 2px #3f2115}
+body.spread .cover:after{width:32px;margin-left:-16px;background:linear-gradient(90deg,transparent,#2d140c 42%,#9d6234 49%,#32180d 54%,transparent)}
+.pg{background:var(--grain),radial-gradient(ellipse at 50% 45%,#fff4d9 0%,#f1e2bf 60%,#d9bd86 100%)}
+body.spread .pg.R:before{background:linear-gradient(90deg,#51341683,#87643730 3%,transparent 13%)}
+body.spread .pg.L:before{background:linear-gradient(270deg,#51341683,#87643730 3%,transparent 13%)}
+.bd{border-color:#996b37;outline-color:#a7804b66}
+#binding{background:radial-gradient(ellipse at 50% 28%,#65452f 0%,#322117 45%,#160e09 82%);perspective:1500px}
+#binding:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(91deg,#ffffff08 0 1px,transparent 1px 5px,#0000000c 5px 7px,transparent 7px 29px);opacity:.8}
+#binding .leather{isolation:isolate;border:2px solid #492416;border-radius:5px 10px 10px 5px;transform:rotateY(-5deg);transform-style:preserve-3d;background:var(--grain),radial-gradient(ellipse at 27% 19%,#91523b,#663322 38%,#482117 76%,#32160e);box-shadow:inset 13px 0 10px #2d140b,inset 17px 0 2px #aa7243,inset -4px 0 5px #35170c,4px 3px 0 #d0b17b,6px 7px 0 #8e7048,8px 10px 0 #49251a,9px 13px 0 #241008,15px 32px 45px #100702b0}
+#binding .leather:before{inset:0;border:0;border-left:1px solid #ad7447;box-shadow:inset -2px 0 #b77f463d;z-index:-1}
+#binding .leather:after{inset:5% 5% 5% 8%;border:1px solid #bb945a80;box-shadow:inset 0 0 0 2px #3d1c12;pointer-events:none}
+.tooled-frame{position:absolute;inset:2%;width:96%;height:96%;pointer-events:none;filter:drop-shadow(0 1px 0 #301209);opacity:.92}
+.binding-crest{width:clamp(70px,calc(var(--pw)*.38),230px);height:auto;flex:none;filter:drop-shadow(0 2px 1px #37170c)}
+#binding .cover-title{font-family:"Cinzel",Georgia,serif;color:#f0d9a3;text-shadow:0 1px #40200f,0 -1px #a97a3f;font-weight:600}
+#binding .open-label{position:relative;border:1px solid #c39a56;background:linear-gradient(#57301f,#3b1d13);box-shadow:0 3px 0 #281008,inset 0 1px #ae8248;color:#f2dca4}
+#binding .leather:hover .open-label{background:linear-gradient(#73462d,#482516);color:#fff0c8}
+#binding.opening .leather,#binding.closing .leather{transform-origin:0 50%}
+@media(prefers-reduced-motion:reduce){#binding .leather{transform:none}}
+</style><style>
+#binding{--tilt-x:0deg;--tilt-y:-5deg}
+#binding .closed-pageblock{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--ph);pointer-events:none;transform:translate(-50%,-50%) translate(7px,9px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));background:repeating-linear-gradient(0deg,#c6ab76 0 1px,#e2cda0 1px 3px);border:2px solid #8e6838;box-shadow:3px 4px #4a2717,6px 8px #2c170e,12px 22px 34px #160a05b0;transition:transform .25s ease-out}
+#binding .leather{transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y));background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIj48ZmlsdGVyIGlkPSJ0Ij48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjQ4IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCN0KSIgb3BhY2l0eT0iLjM2Ii8+PC9zdmc+"),var(--grain),radial-gradient(ellipse at 25% 15%,#9b583a,#693422 40%,#482116 80%,#35180f);background-blend-mode:soft-light,normal,normal;transition:transform .25s ease-out}
+#binding.opening .leather{animation:hinge-open .85s cubic-bezier(.35,.02,.2,1) forwards}
+#binding.closing .leather{animation:hinge-close .85s cubic-bezier(.35,.02,.2,1) both}
+#binding.opening .closed-pageblock{opacity:0;transition:opacity .45s .18s}
+@keyframes hinge-open{from{transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y));opacity:1}to{transform:translateX(-18%) rotateY(-150deg);opacity:0}}
+@keyframes hinge-close{from{transform:translateX(-18%) rotateY(-150deg);opacity:0}18%{opacity:1}to{transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y));opacity:1}}
+#binding.closing .closed-pageblock{animation:edge-in .85s ease both}
+@keyframes edge-in{0%,45%{opacity:0}100%{opacity:1}}
+#pages::after{height:11px;left:3px;right:3px;background:repeating-linear-gradient(0deg,#a17f4e 0 1px,#d2b985 1px 2px,#e5d1a3 2px 4px);box-shadow:0 2px 0 #76512c,0 4px 0 #3c2012}
+.pg:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(180deg,#fff7df44,transparent 5%,transparent 96%,#7d572129),linear-gradient(90deg,#c3a57225,transparent 4%,transparent 96%,#ad844b29)}
+body.spread .pg.L{border-radius:2px 0 0 3px;box-shadow:inset -7px 0 9px #6f4a2122}
+body.spread .pg.R{border-radius:0 3px 3px 0;box-shadow:inset 7px 0 9px #6f4a2122}
+@media(prefers-reduced-motion:reduce){#binding .closed-pageblock,#binding .leather{transition:none}}
 </style></head>
 <body class="spread">
+<div id="binding"><div class="closed-pageblock" aria-hidden="true"></div><button class="leather" id="open-binding" type="button" aria-label="Open Aung Kaung Myat’s portfolio"><span class="cover-sub"></span><svg class="tooled-frame" viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d99a"/><stop offset=".38" stop-color="#b78a49"/><stop offset=".65" stop-color="#e6c17c"/><stop offset="1" stop-color="#80542b"/></linearGradient></defs>
+<g fill="none" stroke="url(#foil)"><rect x="14" y="14" width="272" height="412" rx="3" stroke-width="1.6"/><rect x="19" y="19" width="262" height="402" rx="2" stroke-width=".7"/><rect x="30" y="30" width="240" height="380" stroke-width=".65" stroke-dasharray="1 3"/></g><g transform="translate(22 22)"><g fill="none" stroke="url(#foil)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 74V0h74 M6 56V6h50 M12 44V12h32 M15 39C23 37 26 31 25 25S19 16 16 20 16 28 21 27 M39 15C37 23 31 26 25 25 M13 13C30 15 36 27 39 39S54 60 65 49 M13 13C15 30 27 36 39 39S60 54 49 65"/>
+<path d="M28 17q10 0 13 9-10 0-13-9 M17 28q0 10 9 13 0-10-9-13 M41 42q13-4 20 5-12 4-20-5 M42 41q-4 13 5 20 4-12-5-20"/>
+<circle cx="10" cy="10" r="2"/><path d="M69 0l4 4 4-4-4-4z M0 69l4 4-4 4-4-4z"/>
+</g></g><g transform="translate(278 22) scale(-1 1)"><g fill="none" stroke="url(#foil)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 74V0h74 M6 56V6h50 M12 44V12h32 M15 39C23 37 26 31 25 25S19 16 16 20 16 28 21 27 M39 15C37 23 31 26 25 25 M13 13C30 15 36 27 39 39S54 60 65 49 M13 13C15 30 27 36 39 39S60 54 49 65"/>
+<path d="M28 17q10 0 13 9-10 0-13-9 M17 28q0 10 9 13 0-10-9-13 M41 42q13-4 20 5-12 4-20-5 M42 41q-4 13 5 20 4-12-5-20"/>
+<circle cx="10" cy="10" r="2"/><path d="M69 0l4 4 4-4-4-4z M0 69l4 4-4 4-4-4z"/>
+</g></g><g transform="translate(22 418) scale(1 -1)"><g fill="none" stroke="url(#foil)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 74V0h74 M6 56V6h50 M12 44V12h32 M15 39C23 37 26 31 25 25S19 16 16 20 16 28 21 27 M39 15C37 23 31 26 25 25 M13 13C30 15 36 27 39 39S54 60 65 49 M13 13C15 30 27 36 39 39S60 54 49 65"/>
+<path d="M28 17q10 0 13 9-10 0-13-9 M17 28q0 10 9 13 0-10-9-13 M41 42q13-4 20 5-12 4-20-5 M42 41q-4 13 5 20 4-12-5-20"/>
+<circle cx="10" cy="10" r="2"/><path d="M69 0l4 4 4-4-4-4z M0 69l4 4-4 4-4-4z"/>
+</g></g><g transform="translate(278 418) scale(-1 -1)"><g fill="none" stroke="url(#foil)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 74V0h74 M6 56V6h50 M12 44V12h32 M15 39C23 37 26 31 25 25S19 16 16 20 16 28 21 27 M39 15C37 23 31 26 25 25 M13 13C30 15 36 27 39 39S54 60 65 49 M13 13C15 30 27 36 39 39S60 54 49 65"/>
+<path d="M28 17q10 0 13 9-10 0-13-9 M17 28q0 10 9 13 0-10-9-13 M41 42q13-4 20 5-12 4-20-5 M42 41q-4 13 5 20 4-12-5-20"/>
+<circle cx="10" cy="10" r="2"/><path d="M69 0l4 4 4-4-4-4z M0 69l4 4-4 4-4-4z"/>
+</g></g></svg><svg class="binding-crest" viewBox="0 0 160 106" aria-hidden="true">
+<defs><linearGradient id="crestfoil" x2=".8" y2="1"><stop stop-color="#f5d89a"/><stop offset=".5" stop-color="#b68c4a"/><stop offset="1" stop-color="#e5bf77"/></linearGradient></defs>
+<g stroke="url(#crestfoil)" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="80" cy="52" rx="39" ry="42"/><ellipse cx="80" cy="52" rx="35" ry="38" stroke-width=".7"/>
+<path d="M80 18l3 7-3 6-3-6z M80 76l3 7-3 6-3-6z"/>
+<path d="M80 46q-13-10-25-5v23q13-4 25 5 12-9 25-5V41q-12-5-25 5z M80 46v23 M58 44q12-3 19 5 M58 49q12-3 19 5 M58 54q12-3 19 5 M83 49q8-8 19-5 M83 54q8-8 19-5 M83 59q8-8 19-5"/>
+<path d="M80 39q2-16 17-23-1 13-17 23 M82 35l10-13"/>
+<path d="M44 78Q20 55 36 27 M116 78q24-23 8-51 M43 76q-11-1-15-10 10 0 15 10 M36 64q-12-4-14-13 10 3 14 13 M33 50q-10-6-9-15 8 5 9 15 M35 38q-4-10 4-17 2 10-4 17 M117 76q11-1 15-10-10 0-15 10 M124 64q12-4 14-13-10 3-14 13 M127 50q10-6 9-15-8 5-9 15 M125 38q4-10-4-17-2 10 4 17"/>
+<path d="M52 89q28 16 56 0 M70 96l10 6 10-6"/>
+</g></svg><span class="cover-title">Aung Kaung Myat</span><span class="cover-rule" aria-hidden="true"></span><span class="cover-sub">Portfolio of Work</span><span class="cover-field">Computer Science &amp; Computational Biology</span><span class="open-label">Open the book →</span></button></div>
+<button id="close-binding" hidden type="button">Close book</button>
+<script>
+const binding=document.getElementById('binding'), opener=document.getElementById('open-binding'), closer=document.getElementById('close-binding');
+let coverBusy=false;
+function openBinding(){
+ if(coverBusy)return;coverBusy=true;
+ binding.classList.remove('closing');binding.classList.add('opening');
+ const finish=()=>{binding.hidden=true;binding.classList.remove('opening');closer.hidden=false;coverBusy=false;closer.focus()};
+ setTimeout(finish,870);
+}
+function closeBinding(){
+ if(coverBusy)return;coverBusy=true;
+ closer.hidden=true;binding.hidden=false;binding.classList.add('closing');
+ setTimeout(()=>{binding.classList.remove('closing');coverBusy=false;opener.focus()},870);
+}
+binding.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ binding.style.setProperty('--tilt-x',((.5-e.clientY/innerHeight)*7)+'deg');
+ binding.style.setProperty('--tilt-y',(-5+(e.clientX/innerWidth-.5)*12)+'deg');
+});
+binding.addEventListener('pointerleave',()=>{binding.style.removeProperty('--tilt-x');binding.style.removeProperty('--tilt-y')});
+opener.addEventListener('click',openBinding);closer.addEventListener('click',closeBinding);
+document.addEventListener('DOMContentLoaded',()=>document.getElementById('book').appendChild(closer));
+if(location.hash){binding.hidden=true;closer.hidden=false}
+</script>
 <main id="stage"><div id="book"><div class="cover"></div><i class="brass a"></i><i class="brass b"></i><i class="brass c"></i><i class="brass d"></i><div class="ribbon"></div><div id="pages"></div>
 <button class="corner prev" id="cp" aria-label="Previous page"></button><button class="corner next" id="cn" aria-label="Next page"></button>
 <nav id="tabs" aria-label="Chapters"></nav></div></main>
@@ -332,8 +462,16 @@ ${R(22,384,356,8)}${R(30,392,340,50)}${R(18,442,364,10)}
 const L=(u,t)=>`<a class="lk" href="${u}" target="_blank" rel="noopener">${t.replace(/\s*↗/,'')}</a>`;
 const T=a=>`<p class="mm"><i>Materials &amp; methods.</i> ${a.join(', ')}.</p>`;
 const F=a=>`<div class="proc" data-s="${encodeURIComponent(JSON.stringify(a))}"></div>`;
+// Add certificate URLs or paths relative to this HTML file.
+const ACCREDITATION = {
+  fellowship: "certificates/interussia.pdf",
+  asean: "certificates/asean-dse.pdf",
+  innovatex: "certificates/innovatex.pdf",
+  hult: "certificates/hult-prize.pdf"
+};
+const accreditationLink = key => `<p class="certlink"><a href="${ACCREDITATION[key]}" target="_blank" rel="noopener">View accreditation ↗</a></p>`;
 const P={
-mettalimb:{i:'📊',n:'MettaLimb',c:'Data visualization',h:`<h1>MettaLimb</h1><div class="sub">From Waste to Wholeness</div><p>Built a dashboard visualizing plastic waste generation, amputee rates and the Circular Prosthetic Potential Index across ASEAN regions. National finalist in ASEAN Data Science Explorers 2025.</p>${F(['Regional data','CPPI model','Dashboard'])}${T(['Data visualization'])}`},
+mettalimb:{i:'📊',n:'MettaLimb',c:'Circular engineering / Data science',h:`<h1>MettaLimb</h1><div class="sub">From Waste to Wholeness · Concept and pilot plan</div><p>Co-developed a circular prosthetics concept that converts recycled PET into 3D-printing filament for custom prosthetic parts. The project combines assistive technology, waste recovery and a planned Myanmar pilot with potential ASEAN expansion.</p><p>Built a data-driven prioritization approach using the Circular Prosthetic Potential Index (CPPI), alongside impact and financial projections. The figures are modeled estimates.</p>${F(['Collect PET','Recycle &amp; extrude','Print parts','Fit &amp; refine'])}${T(['Python','CPPI','Data modeling','3D printing'])}${L('https://github.com/Thesuperiorscientist/MettaLimb','GitHub repository')}`},
 
 redmane:{i:'🧬',n:'REDMANE Workflow',c:'Bioinformatics',h:`<h1>REDMANE Workflow</h1><div class="sub">Synthetic multi-omics data pipeline · WEHI RCP Melbourne</div><p>Implemented short-read variant-calling steps (FASTQ → BAM → VCF) with Linux bioinformatics tools, and used Genome in a Bottle (GIAB) data to build realistic datasets and validate formats, metadata and outputs. Co-author of the 2026 Fast Track Report.</p>${F(['FASTQ (raw)','Alignment (BWA)','BAM','Variant calling (BCFtools)','VCF'])}${T(['Python','Nextflow','SAMtools','BCFtools','GIAB','Bash'])}${L('https://github.com/Thesuperiorscientist/WEHI_DataCommon','GitHub ↗')}${L('https://zenodo.org/records/19081661','Publication ↗','g')}`},
 protinus:{i:'🔬',n:'Protinus',c:'Computational biology',h:`<h1>Protinus</h1><div class="sub">Interactive 3D protein structure visualization</div><p>Web tool to upload, explore and analyze PDB files. Rotate, zoom and switch molecular representations in the browser; a Flask backend handles parsing.</p>${F(['Frontend (NGL.js)','Flask REST API','Python + Biopython','Docker'])}${T(['Python','Flask','NGL.js','Biopython'])}${L('https://protinus.netlify.app','Live demo ↗')}`},
@@ -397,10 +535,10 @@ KEYS.forEach((k,n)=>{
 add(`${headpiece}<span class="chno">Chapter IV</span><h2 class="chh">Education</h2><div class="chs">Albukhary International University</div><div class="e"><div class="hd"><h3>B.Sc. Computer Science (Hons)</h3><span class="when">2025 – present</span></div><div class="org">Albukhary International University</div><ul><li>Software engineering, machine learning, data science.</li><li>Core modules include software engineering, machine learning, data science and cloud computing.</li></ul></div><div class="e"><div class="hd"><h3>Foundation in Computing</h3><span class="when">2024–2025</span></div><div class="org">Albukhary International University</div><ul><li>Foundational programming (C/C++), web programming and database management.</li></ul></div>`,{ch:'education',t:'Education'});
 add(`${headpiece}<span class="chno">Chapter IV</span><h2 class="chh">Research</h2><div class="chs">A publication</div><p class="ref" style="margin-top:1em"><i>Fast Track Report: WEHI RCP Internship Intake 15 — REDMANE Workflow Team.</i> Zenodo, March 2026, v1. <a href="https://zenodo.org/records/19081661" target="_blank" rel="noopener">Read the publication</a></p>${helix(300,60,5,20)}`,{ch:'education',t:'Research'});
 add(`${headpiece}<span class="chno">Chapter IV</span><h2 class="chh">Honours</h2><div class="chs">Fellowship &amp; competitions</div>
-<div class="e"><div class="hd"><h3>InteRussia STEM Fellowship</h3><span class="when">2026</span></div><div class="org">Gorchakov Foundation</div><p>Selected for the STEM fellowship.</p></div>
-<div class="e"><div class="hd"><h3>ASEAN Data Science Explorers</h3><span class="when">2026</span></div><div class="org">National finalist · MettaLimb</div></div>
-<div class="e"><div class="hd"><h3>INNOVATEX-FC</h3><span class="when">2025</span></div><div class="org">Winner · AIU</div></div>
-<div class="e"><div class="hd"><h3>Hult Prize</h3><span class="when">2025</span></div><div class="org">On-campus winner · EcoTech</div></div>`,{ch:'education',t:'Honours'});
+<div class="e"><div class="hd"><h3>InteRussia STEM Fellowship</h3><span class="when">2026</span></div><div class="org">Gorchakov Foundation</div><p>Selected for the STEM fellowship.</p>${accreditationLink("fellowship")}</div>
+<div class="e"><div class="hd"><h3>ASEAN Data Science Explorers</h3><span class="when">2025</span></div><div class="org">National finalist · MettaLimb</div>${accreditationLink("asean")}</div>
+<div class="e"><div class="hd"><h3>INNOVATEX-FC</h3><span class="when">2025</span></div><div class="org">Winner · AIU</div>${accreditationLink("innovatex")}</div>
+<div class="e"><div class="hd"><h3>Hult Prize</h3><span class="when">2025</span></div><div class="org">On-campus winner · EcoTech</div>${accreditationLink("hult")}</div>`,{ch:'education',t:'Honours'});
 add(`${headpiece}<span class="chno">Chapter V</span><h2 class="chh">Résumé</h2><div class="chs">The complete record, set out on a single sheet.</div>
 <div class="btns"><a class="btn" href="resume.pdf" target="_blank" rel="noopener">Open the résumé</a><a class="btn" href="resume.pdf" download>Download</a></div>${seal()}`,{ch:'contact',t:'Résumé',v:1});
 add(`${headpiece}<span class="chno">Chapter V</span><h2 class="chh">Contact</h2><p class="pull">Let’s make it real.</p>
